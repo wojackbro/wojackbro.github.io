@@ -102,31 +102,6 @@ export const entries: PortfolioEntry[] = [
     art: 'bio',
   },
   {
-    id: 'splatcabin',
-    name: 'SplatCabin',
-    cat: 'RESEARCH / SYNTHETIC DATA',
-    tags: '3D GAUSSIAN SPLATTING / SMPL-X',
-    status: 'ONGOING — 2026',
-    cats: ['research', 'ai', 'vision'],
-    blurb:
-      'Privacy-preserving synthetic driver-monitoring data from 3D Gaussian Splatting cabin twins and SMPL-X avatars.',
-    desc:
-      'An end-to-end research pipeline that reconstructs photorealistic car interiors with 3D Gaussian Splatting, composites diverse SMPL-X human avatars through depth-aware rendering, and generates large-scale annotated synthetic datasets for driver monitoring. Driver-monitoring classifiers (ResNet-50, ViT) trained on the synthetic data are evaluated for domain transfer to real-world benchmarks.',
-    features: [
-      '3D GAUSSIAN SPLATTING',
-      'SMPL-X AVATARS',
-      'DEPTH-AWARE COMPOSITING',
-      'SYNTHETIC ANNOTATION',
-      'RESNET-50 / VIT DMS',
-      'DOMAIN TRANSFER',
-      'PRIVACY-PRESERVING DATA',
-      'END-TO-END PIPELINE',
-    ],
-    link: 'https://github.com/wojackbro/splatcabin-3dgs-digital-twin',
-    linkLabel: 'VIEW REPOSITORY',
-    art: 'splat',
-  },
-  {
     id: 'predictive-minmax',
     name: 'Predictive MinMax',
     cat: 'RESEARCH / GAME AI',
@@ -286,7 +261,7 @@ export const entries: PortfolioEntry[] = [
     blurb:
       'A sentiment analysis system for Bengali text built on custom language models and transfer learning.',
     desc:
-      'A machine learning system for sentiment analysis of Bengali text using custom language models and transfer-learning techniques. Developed as my undergraduate thesis at BRAC University and later extended into a peer-reviewed study on Bengali food and restaurant reviews.',
+      'A machine learning system for sentiment analysis of Bengali text using custom language models and transfer-learning techniques. This was my undergraduate thesis at BRAC University, where a 1D CNN reached 87.3% accuracy on a custom corpus of about 21,000 Bangla food and restaurant reviews.',
     features: [
       'BENGALI TEXT PIPELINE',
       'ROBERTA FINE-TUNING',
@@ -295,7 +270,7 @@ export const entries: PortfolioEntry[] = [
       'SENTIMENT LABELLING',
       'HUGGINGFACE STACK',
       'THESIS PROJECT',
-      'PEER-REVIEWED EXTENSION',
+      'BRAC UNIVERSITY',
     ],
     link: 'https://github.com/wojackbro/Sentiment_Classification_Bengali_Text',
     linkLabel: 'VIEW REPOSITORY',
@@ -379,24 +354,27 @@ export const entries: PortfolioEntry[] = [
   {
     id: 'pub-bengali-food',
     name: 'Sentiment Classification on Bengali Food and Restaurant Reviews',
-    cat: 'PUBLICATION / BRAC UNIVERSITY',
-    tags: 'BENGALI NLP / SENTIMENT',
-    status: 'INSTITUTIONAL REPOSITORY — 2024',
+    cat: 'THESIS / BRAC UNIVERSITY',
+    tags: 'BANGLA NLP / DEEP LEARNING',
+    status: 'BRAC UNIVERSITY — JANUARY 2024',
     cats: ['pubs', 'nlp'],
     blurb:
-      'Sentiment classification of Bengali food and restaurant reviews, deposited in the BRAC University repository.',
+      'A B.Sc. thesis comparing classical and deep models for Bangla review sentiment, where a 1D CNN reached 87.3% accuracy.',
     desc:
-      'A study on sentiment classification of Bengali food and restaurant reviews. Hossain, A.; Sajin, T.H.; Bhuiyan, M.H.; Khan, F.A.; Anka, S. BRAC University, 2024, available through the institutional repository. It extends the Bengali sentiment work from my undergraduate thesis to a domain-specific review corpus.',
+      'My undergraduate thesis at BRAC University: a custom dataset of roughly 21,000 Bangla food and restaurant reviews, used to compare Random Forest, KNN, kernel SVM, RNN, LSTM, CNN, GRU, BERT-base, RoBERTa and a custom model. The 1D CNN gave the best result at 87.3% accuracy. Authors: Hossain, A.; Sajin, T.H.; Bhuiyan, M.H.; Khan, F.A.; Anka, S. Submitted January 2024 and deposited in the BRAC University institutional repository.',
     features: [
-      'BENGALI REVIEW CORPUS',
-      'SENTIMENT CLASSIFICATION',
-      'DOMAIN-SPECIFIC NLP',
+      '~21,000 BANGLA REVIEWS',
+      '1D CNN — 87.3% ACCURACY',
+      'RANDOM FOREST / KNN / SVM',
+      'RNN / LSTM / GRU / CNN',
+      'BERT-BASE + ROBERTA',
+      'CUSTOM MODEL',
       'FOOD + RESTAURANT DOMAIN',
-      'BRAC UNIVERSITY',
-      'INSTITUTIONAL REPOSITORY',
-      '2024',
-      'THESIS EXTENSION',
+      'BRAC UNIVERSITY — JAN 2024',
     ],
+    link:
+      'https://dspace.bracu.ac.bd/server/api/core/bitstreams/65e54386-bd86-42bb-8234-05147ba9ac19/content',
+    linkLabel: 'READ THE THESIS',
     art: 'nlp',
   },
   {

@@ -103,12 +103,6 @@ export const profileData: Profile = {
       period: "Mar 2026 – Present"
     },
     {
-      title: "SplatCabin: Privacy-Preserving Synthetic Driver Monitoring via 3D Gaussian Splatting",
-      description: "Built an end-to-end research pipeline that reconstructs photorealistic car interiors using 3D Gaussian Splatting, composites diverse SMPL-X human avatars via depth-aware rendering, and generates large-scale annotated synthetic datasets for driver monitoring. Trained and evaluated DMS classifiers (ResNet-50, ViT) on synthetic data with successful domain transfer to real-world benchmarks.",
-      technologies: ["Python", "PyTorch", "3D Gaussian Splatting", "SMPL-X", "ResNet-50", "ViT"],
-      period: "Mar 2026 – Present"
-    },
-    {
       title: "Enhanced Dimensional Object Detection in Real-Time",
       description: "Implemented real-time object detection with dimensional measurement using camera calibration and focal-length-based depth estimation. Supported live camera input and reported object classes with confidence scores.",
       technologies: ["Python", "OpenCV", "Deep Learning", "Camera Calibration"],
