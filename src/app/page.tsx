@@ -34,6 +34,8 @@ export default function Home() {
 
   const aboutRef = useRef<HTMLElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
 
   const total = entries.length;
@@ -59,19 +61,6 @@ export default function Home() {
     setCounter(index + 1);
   }, [visible]);
 
-  useEffect(() => {
-    if (!activeEntry) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setActiveId(null);
-    };
-    document.addEventListener('keydown', onKey);
-    const timer = window.setTimeout(() => closeRef.current?.focus(), 60);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      window.clearTimeout(timer);
-    };
-  }, [activeEntry]);
-
   const openEntry = useCallback((entry: PortfolioEntry, trigger: HTMLElement) => {
     lastFocus.current = trigger;
     setActiveId(entry.id);
@@ -81,6 +70,55 @@ export default function Home() {
     setActiveId(null);
     lastFocus.current?.focus();
   }, []);
+
+  /* Modal open: keep focus inside the dialog and close on Escape with focus restored. */
+  useEffect(() => {
+    if (!activeEntry) return;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeEntry();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusables = Array.from(
+        panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+      ).filter((element) => element.offsetParent !== null);
+      if (!focusables.length) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKey);
+    const timer = window.setTimeout(() => closeRef.current?.focus(), 60);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      window.clearTimeout(timer);
+    };
+  }, [activeEntry, closeEntry]);
+
+  /* Menu overlay: Escape closes it and returns focus to the trigger. */
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuBtnRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   const selectFilter = useCallback((key: FilterKey) => {
     setFilter(key);
@@ -264,6 +302,7 @@ export default function Home() {
         <button
           className="cine-menu-btn"
           type="button"
+          ref={menuBtnRef}
           aria-expanded={menuOpen}
           aria-controls="cine-menu"
           onClick={() => setMenuOpen((open) => !open)}
@@ -284,15 +323,6 @@ export default function Home() {
           </button>
         </div>
         <nav className="cine-menu-nav" aria-label="Sections">
-          <a
-            href="#index"
-            onClick={(event) => {
-              event.preventDefault();
-              setMenuOpen(false);
-            }}
-          >
-            INDEX
-          </a>
           <a
             href="#about"
             onClick={(event) => {
@@ -346,6 +376,7 @@ export default function Home() {
         }}>
           <div
             className="cine-modal-panel"
+            ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="cine-modal-title"

@@ -436,31 +436,46 @@ html {
 
 /* ---------- card meta ---------- */
 
+/* Stacked, not two columns: the titles are long, so side-by-side meta
+   overflowed the 320px list and wrapped tags into unreadable stubs. */
 .cine-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
+  display: block;
   margin-top: 10px;
   font-size: 11px;
   letter-spacing: 0.05em;
 }
 
-.cine-meta-l,
-.cine-meta-r { display: flex; flex-direction: column; gap: 2px; }
+.cine-meta-l { display: block; }
 
 .cine-meta-l b {
+  display: block;
   font-weight: 400;
   font-size: 12px;
+  line-height: 1.4;
   letter-spacing: 0.08em;
   color: #fff;
   transition: color 0.3s ease;
 }
 
-.cine-meta-l em { font-style: normal; font-size: 10.5px; color: var(--cine-muted); }
-.cine-meta-r { align-items: flex-end; text-align: right; }
+.cine-meta-l em {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--cine-muted);
+}
+
+.cine-meta-r {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin-top: 7px;
+  text-align: left;
+}
+
 .cine-meta-r em { font-style: normal; font-size: 10.5px; color: #9e9e9e; }
-.cine-meta-r i { font-style: normal; font-size: 10px; color: #666; }
+.cine-meta-r i { font-style: normal; font-size: 10px; color: #7d7d7d; }
 .cine-card:hover .cine-meta-l b { color: var(--cine-accent); }
 
 .cine-plus {
@@ -934,10 +949,17 @@ html {
   .cine-counter { display: none; }
   .cine-menu-btn { display: flex; }
 
-  .cine-brand { top: 20px; left: 20px; gap: 11px; }
+  /* Reserve room for the MENU button so the subtitle cannot run under it. */
+  .cine-brand { top: 20px; left: 20px; gap: 11px; max-width: calc(100% - 118px); }
+  .cine-brand-text { min-width: 0; }
   .cine-mark { width: 34px; height: 34px; }
   .cine-brand h1 { font-size: 17px; }
-  .cine-brand p { font-size: 9.5px; letter-spacing: 0.06em; }
+  .cine-brand p {
+    font-size: 9.5px;
+    line-height: 1.35;
+    letter-spacing: 0.06em;
+    white-space: normal;
+  }
 
   .cine-about {
     top: auto;
