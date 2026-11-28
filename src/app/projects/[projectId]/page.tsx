@@ -2,6 +2,9 @@ import { notFound } from 'next/navigation';
 import ProjectClientContent from './ProjectClientContent';
 import { projects } from '../../data/portfolio';
 
+// Static export: any project id outside the list must 404, not throw.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map((project) => ({ projectId: project.id }));
 }
