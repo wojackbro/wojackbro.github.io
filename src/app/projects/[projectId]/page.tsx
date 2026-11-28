@@ -1,20 +1,18 @@
-import { profileData } from '../../data/profile';
-import ProjectClientContent from './ProjectClientContent';
 import { notFound } from 'next/navigation';
+import ProjectClientContent from './ProjectClientContent';
+import { projects } from '../../data/portfolio';
 
-export async function generateStaticParams() {
-  return profileData.projects.map((project) => ({
-    projectId: project.title.toLowerCase().replace(/\s+/g, '-'),
-  }));
+export function generateStaticParams() {
+  return projects.map((project) => ({ projectId: project.id }));
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export default async function ProjectPage({ params }: any) {
+export default async function ProjectPage({
+  params,
+}: {
+  params: Promise<{ projectId: string }>;
+}) {
   const { projectId } = await params;
-
-  const project = profileData.projects.find(
-    p => p.title.toLowerCase().replace(/\s+/g, '-') === projectId
-  );
+  const project = projects.find((entry) => entry.id === projectId);
 
   if (!project) {
     notFound();

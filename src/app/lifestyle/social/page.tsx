@@ -1,8 +1,8 @@
 import CinematicShell from '../../components/CinematicShell';
-import { profileData } from '../../data/profile';
+import { socialLinks } from '../../data/portfolio';
 
 export default function SocialMediaPage() {
-  const links = Object.entries(profileData.socialLinks).filter(([, value]) => Boolean(value));
+  const links = Object.entries(socialLinks);
 
   return (
     <CinematicShell

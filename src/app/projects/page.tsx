@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import CinematicShell from '../components/CinematicShell';
-import { profileData } from '../data/profile';
-
-const slug = (title: string) => title.toLowerCase().replace(/\s+/g, '-');
+import { projects } from '../data/portfolio';
 
 export default function ProjectsPage() {
   return (
@@ -12,17 +10,17 @@ export default function ProjectsPage() {
       intro="Research work, engineering projects and systems experiments."
     >
       <div className="cine-rows">
-        {profileData.projects.map((project) => (
-          <article className="cine-item" key={project.title}>
+        {projects.map((project) => (
+          <article className="cine-item" key={project.id}>
             <div className="cine-item-top">
               <h2 className="cine-item-title">
-                <Link href={`/projects/${slug(project.title)}`}>{project.title}</Link>
+                <Link href={`/projects/${project.id}`}>{project.name}</Link>
               </h2>
               <span className="cine-item-period">{project.period}</span>
             </div>
-            <p className="cine-item-desc">{project.description}</p>
+            <p className="cine-item-desc">{project.blurb}</p>
             <div className="cine-tags-inline">
-              {project.technologies.map((tech) => (
+              {(project.technologies ?? []).map((tech) => (
                 <span className="cine-tag" key={tech}>
                   {tech}
                 </span>
@@ -35,7 +33,7 @@ export default function ProjectsPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                VIEW ON GITHUB ↗
+                {project.linkLabel ?? 'OPEN'} ↗
               </a>
             ) : null}
           </article>

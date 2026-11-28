@@ -23,8 +23,11 @@ export type FilterKey =
   | 'pubs'
   | 'about';
 
+export type EntryKind = 'project' | 'publication' | 'preprint';
+
 export interface PortfolioEntry {
   id: string;
+  kind: EntryKind;
   name: string;
   cat: string;
   tags: string;
@@ -33,9 +36,14 @@ export interface PortfolioEntry {
   blurb: string;
   desc: string;
   features: string[];
+  art: ArtKey;
+  /** Date range shown on project and publication pages. */
+  period?: string;
+  technologies?: string[];
+  venue?: string;
+  authors?: string[];
   link?: string;
   linkLabel?: string;
-  art: ArtKey;
 }
 
 export const filters: { key: FilterKey; label: string }[] = [
@@ -50,13 +58,16 @@ export const filters: { key: FilterKey; label: string }[] = [
   { key: 'about', label: 'ABOUT' },
 ];
 
+/** The single list of work — the home index, /projects and /publications all read from it. */
 export const entries: PortfolioEntry[] = [
   {
     id: 'geospatial-fm',
+    kind: 'project',
     name: 'Geospatial Foundation Models for Urban Regression',
     cat: 'RESEARCH / FOUNDATION MODELS',
     tags: 'PRITHVI-EO 2.0 / DINOV2 / LORA',
     status: 'ONGOING — 2026',
+    period: '2026 — PRESENT',
     cats: ['research', 'ai'],
     blurb:
       'Benchmarking geospatial foundation models on CityLens urban-regression tasks with a paired multimodal evaluation protocol.',
@@ -72,16 +83,19 @@ export const entries: PortfolioEntry[] = [
       'MULTIMODAL FUSION',
       'CITYLENS TASKS',
     ],
+    technologies: ['Python', 'PyTorch', 'Prithvi-EO 2.0', 'LoRA', 'DINOv2'],
     link: 'https://github.com/wojackbro/GeoBench',
     linkLabel: 'VIEW GEOBENCH',
     art: 'geo',
   },
   {
     id: 'bio-benchmarks',
+    kind: 'project',
     name: 'Are Biological Foundation Model Benchmarks Actually Trustworthy?',
     cat: 'RESEARCH / EVALUATION',
     tags: 'ESM-2 / PROGEN2 / CONTAMINATION',
     status: 'ONGOING — 2026',
+    period: '2026 — PRESENT',
     cats: ['research', 'ai'],
     blurb:
       'Auditing train-test contamination in protein and RNA language models, and how much of reported SOTA is overlap.',
@@ -97,16 +111,19 @@ export const entries: PortfolioEntry[] = [
       'ESM-2 / PROGEN2 / RNA-FM',
       'BIOINFORMATICS PIPELINES',
     ],
+    technologies: ['Python', 'PyTorch', 'Transformers', 'Bioinformatics'],
     link: 'https://github.com/wojackbro/biomodel-contamination-audit',
     linkLabel: 'VIEW REPOSITORY',
     art: 'bio',
   },
   {
     id: 'predictive-minmax',
+    kind: 'project',
     name: 'Predictive MinMax',
     cat: 'RESEARCH / GAME AI',
     tags: 'ALPHA-BETA / SELF-PLAY',
     status: 'COMPLETED — 2025',
+    period: '2025',
     cats: ['research', 'ai'],
     blurb:
       'A self-learning Othello agent pairing alpha-beta search with a PyTorch evaluation network trained only on self-play.',
@@ -122,14 +139,17 @@ export const entries: PortfolioEntry[] = [
       '90% VS RANDOM PLAYER',
       'OTHELLO ENGINE',
     ],
+    technologies: ['Python', 'PyTorch', 'NumPy', 'Alpha-Beta Search'],
     art: 'othello',
   },
   {
     id: 'retinal-cnn',
+    kind: 'project',
     name: 'Custom CNN for Retinal Disease Classification',
     cat: 'APPLIED ML / MEDICAL IMAGING',
     tags: 'CNN / GRAD-CAM / ABLATION',
     status: '94.13% TEST ACCURACY',
+    period: 'AUG 2025 — PRESENT',
     cats: ['ai', 'vision'],
     blurb:
       'Custom 6\u201312 layer CNN architectures for 4-class retinal fundus classification with ablation studies and Grad-CAM.',
@@ -145,6 +165,7 @@ export const entries: PortfolioEntry[] = [
       'TENSORFLOW / KERAS',
       'MEDICAL IMAGING',
     ],
+    technologies: ['Python', 'TensorFlow', 'CNN', 'Grad-CAM', 'Medical Imaging'],
     link:
       'https://github.com/wojackbro/Custom-Model-and-Ablation-Testing-for-Retinal-Disease--Journal-Publication-',
     linkLabel: 'VIEW REPOSITORY',
@@ -152,10 +173,12 @@ export const entries: PortfolioEntry[] = [
   },
   {
     id: 'object-detection',
+    kind: 'project',
     name: 'Real-Time Object Detection Pipeline',
     cat: 'COMPUTER VISION / SYSTEMS',
     tags: 'OPENCV / DOCKER / ASYNC',
     status: 'COMPLETED — 2025',
+    period: 'NOV 2024 — MAR 2025',
     cats: ['ai', 'vision', 'systems'],
     blurb:
       'An asynchronous, containerised frame pipeline for real-time detection with live dimensional measurement.',
@@ -171,6 +194,7 @@ export const entries: PortfolioEntry[] = [
       'OPENCV + DEEP LEARNING',
       'CLASS CONFIDENCE OUTPUT',
     ],
+    technologies: ['Python', 'OpenCV', 'Deep Learning', 'Camera Calibration'],
     link:
       'https://github.com/wojackbro/Enhanced-Dimensional-Object-Detection-in-real-time-with-live-measurement-and-object-class',
     linkLabel: 'VIEW REPOSITORY',
@@ -178,10 +202,12 @@ export const entries: PortfolioEntry[] = [
   },
   {
     id: 'distributed-robot',
+    kind: 'project',
     name: 'Distributed Intelligent Robot',
     cat: 'ROBOTICS / DISTRIBUTED SYSTEMS',
     tags: 'COPPELIASIM / ZEROMQ',
     status: 'COMPLETED — 2025',
+    period: '2025',
     cats: ['systems', 'ai'],
     blurb:
       'A simulated robot that detects lines and obstacles, picks up objects and delivers them along set routes.',
@@ -197,16 +223,19 @@ export const entries: PortfolioEntry[] = [
       'PHYSICAL ROBOT BUILD',
       'SIM-TO-REAL COMPARISON',
     ],
+    technologies: ['Python', 'CoppeliaSim', 'ZeroMQ', 'Behaviour Trees'],
     link: 'https://github.com/wojackbro/Optimised_Robot',
     linkLabel: 'VIEW REPOSITORY',
     art: 'robot',
   },
   {
     id: 'iseql',
+    kind: 'project',
     name: 'ISEQL Interval Workbench',
     cat: 'SYSTEMS / QUERY ENGINES',
     tags: 'ALLEN ALGEBRA / SQLITE',
     status: 'COMPLETED — 2026',
+    period: '2026',
     cats: ['systems', 'web'],
     blurb:
       'An interval-event query engine built on Allen\u2019s interval algebra with a compiler down to SQLite.',
@@ -222,16 +251,19 @@ export const entries: PortfolioEntry[] = [
       'TEMPORAL INDEXING',
       'INTERVAL EVENT MODEL',
     ],
+    technologies: ['JavaScript', 'Node.js', 'SQLite', 'SVG'],
     link: 'https://github.com/wojackbro/ISEQL_Regex',
     linkLabel: 'VIEW REPOSITORY',
     art: 'query',
   },
   {
     id: 'charity-system',
+    kind: 'project',
     name: 'Charity Organization Management System',
     cat: 'FULL-STACK / DATABASES',
     tags: 'PHP / MYSQL / BOOTSTRAP',
     status: 'COMPLETED — 2024',
+    period: '2024',
     cats: ['web', 'systems'],
     blurb:
       'A database-driven donor and receiver platform covering donations, requests, messaging and transactions.',
@@ -247,16 +279,19 @@ export const entries: PortfolioEntry[] = [
       'CRUD LAYER',
       'PHP / MYSQL / BOOTSTRAP',
     ],
+    technologies: ['PHP', 'MySQL', 'Bootstrap', 'HTML/CSS'],
     link: 'https://github.com/wojackbro/charity_donation_website',
     linkLabel: 'VIEW REPOSITORY',
     art: 'data',
   },
   {
     id: 'bengali-sentiment',
+    kind: 'project',
     name: 'Bengali Sentiment Classification',
     cat: 'NLP / LANGUAGE MODELS',
     tags: 'ROBERTA / TRANSFER LEARNING',
     status: 'UNDERGRADUATE THESIS',
+    period: 'JUN 2024 — FEB 2025',
     cats: ['nlp', 'ai'],
     blurb:
       'A sentiment analysis system for Bengali text built on custom language models and transfer learning.',
@@ -272,16 +307,19 @@ export const entries: PortfolioEntry[] = [
       'THESIS PROJECT',
       'BRAC UNIVERSITY',
     ],
+    technologies: ['Python', 'HuggingFace', 'RoBERTa', 'NLP', 'Transfer Learning'],
     link: 'https://github.com/wojackbro/Sentiment_Classification_Bengali_Text',
     linkLabel: 'VIEW REPOSITORY',
     art: 'nlp',
   },
   {
     id: 'bengali-ner',
+    kind: 'project',
     name: 'NLP-Based Bengali Named Entity Recognition',
     cat: 'NLP / DATASETS',
     tags: 'BERT / TRANSFORMERS',
     status: 'COMPLETED — 2024',
+    period: 'NOV 2023 — JAN 2024',
     cats: ['nlp', 'ai'],
     blurb:
       'A Bengali Named Entity Recognition dataset and transformer pipeline for low-resource entity tagging.',
@@ -297,16 +335,30 @@ export const entries: PortfolioEntry[] = [
       'PYTORCH + TRANSFORMERS',
       'ENTITY TAGGING',
     ],
+    technologies: ['Python', 'PyTorch', 'Transformers', 'BERT', 'NLP'],
     link: 'https://github.com/wojackbro/NLP_projects',
     linkLabel: 'VIEW REPOSITORY',
     art: 'nlp',
   },
   {
     id: 'pub-federated',
+    kind: 'publication',
     name: 'Privacy Preserving Federated Learning for Speech Emotion Recognition',
     cat: 'PUBLICATION / IEEE',
     tags: 'FEDERATED LEARNING',
     status: 'IEEE — 2024',
+    period: '2024',
+    venue: 'IEEE',
+    authors: [
+      'Chowdhury, M.R.Z.',
+      'Afiat, M.',
+      'Hore, A.',
+      'Akhter, R.',
+      'Sarker, A.',
+      'Hossain, A.',
+      'Mehedi, M.H.K.',
+      'Rasel, A.A.',
+    ],
     cats: ['pubs', 'ai'],
     blurb:
       'A federated learning approach that recognises speech emotion without centralising raw audio.',
@@ -328,10 +380,22 @@ export const entries: PortfolioEntry[] = [
   },
   {
     id: 'pub-captioning',
+    kind: 'publication',
     name: 'Automated Image Caption Generation using Deep Learning',
     cat: 'PUBLICATION / IEEE',
     tags: 'VISION + LANGUAGE',
     status: 'IEEE — 2024',
+    period: '2024',
+    venue: 'IEEE',
+    authors: [
+      'Hasan, M.',
+      'Prithila, S.J.',
+      'Ahasan, T.A.',
+      'Hassan, M.',
+      'Hossain, A.',
+      'Bhuiyan, S.A.',
+      'Rasel, A.A.',
+    ],
     cats: ['pubs', 'vision'],
     blurb:
       'A deep learning pipeline that generates natural-language captions for images.',
@@ -353,10 +417,20 @@ export const entries: PortfolioEntry[] = [
   },
   {
     id: 'pub-bengali-food',
+    kind: 'publication',
     name: 'Sentiment Classification on Bengali Food and Restaurant Reviews',
     cat: 'THESIS / BRAC UNIVERSITY',
     tags: 'BANGLA NLP / DEEP LEARNING',
     status: 'BRAC UNIVERSITY — JANUARY 2024',
+    period: 'JAN 2024',
+    venue: 'BRAC UNIVERSITY',
+    authors: [
+      'Hossain, A.',
+      'Sajin, T.H.',
+      'Bhuiyan, M.H.',
+      'Khan, F.A.',
+      'Anka, S.',
+    ],
     cats: ['pubs', 'nlp'],
     blurb:
       'A B.Sc. thesis comparing classical and deep models for Bangla review sentiment, where a 1D CNN reached 87.3% accuracy.',
@@ -379,10 +453,14 @@ export const entries: PortfolioEntry[] = [
   },
   {
     id: 'preprint-geospatial',
+    kind: 'preprint',
     name: 'Adapting Geospatial Foundation Models for Urban Socioeconomic Indicators',
     cat: 'PREPRINT / UNDER REVIEW',
     tags: 'PAIRED MULTIMODAL EVALUATION',
     status: 'UNDER REVIEW',
+    period: '2026',
+    venue: 'UNDER REVIEW',
+    authors: ['Hossain, A.'],
     cats: ['pubs', 'research', 'ai'],
     blurb:
       'A paired multimodal evaluation on CityLens: when fusion helps urban prediction, and when it only looks like it does.',
@@ -403,6 +481,10 @@ export const entries: PortfolioEntry[] = [
     art: 'geo',
   },
 ];
+
+export const projects = entries.filter((entry) => entry.kind === 'project');
+export const publications = entries.filter((entry) => entry.kind === 'publication');
+export const preprints = entries.filter((entry) => entry.kind === 'preprint');
 
 export interface ExperienceItem {
   role: string;
@@ -507,21 +589,66 @@ export const skillGroups: { label: string; items: string[] }[] = [
   },
 ];
 
-export const languages = 'English (C2) \u00b7 Italian (A2) \u00b7 Bengali (native) \u00b7 Hindi (C1) \u00b7 Urdu (C1)';
+export const awards: { title: string; issuer: string; date: string; detail?: string }[] = [
+  { title: 'Highest Distinction, Dept. of CSE', issuer: 'BRAC University', date: 'FEB 2025' },
+  { title: "Dean's List of Academic Excellence", issuer: 'BRAC University', date: '2020 — 2025' },
+  {
+    title: "Vice Chancellor's List of Academic Excellence",
+    issuer: 'BRAC University',
+    date: '2020 — 2025',
+  },
+  {
+    title: 'Merit Scholarship Award Based on Academic Excellence',
+    issuer: 'BRAC University',
+    date: '2020 — 2025',
+  },
+  {
+    title: 'Certificate of Highest Achievement',
+    issuer: 'Pearson',
+    date: 'NOV 2017',
+    detail: "7 'A' grades (4A*) in International GCSE",
+  },
+];
+
+export const certifications: { title: string; issuer: string; date: string }[] = [
+  {
+    title: 'Machine Learning for Time Series Data in Python',
+    issuer: 'DataCamp',
+    date: 'APR 2024',
+  },
+  {
+    title: 'Feature Engineering for Machine Learning in Python',
+    issuer: 'DataCamp',
+    date: 'FEB 2023',
+  },
+];
+
+export const languages =
+  'English (C2) \u00b7 Italian (A2) \u00b7 Bengali (native) \u00b7 Hindi (C1) \u00b7 Urdu (C1)';
+
+export const socialLinks = {
+  github: 'https://github.com/wojackbro',
+  linkedin: 'https://www.linkedin.com/in/abidanick',
+  scholar: 'https://scholar.google.com/citations?hl=en&user=9SFNxhMAAAAJ',
+  website: 'https://iabid.netlify.app',
+  facebook: 'https://www.facebook.com/abid.hussen.anik',
+  instagram: 'https://www.instagram.com/abid.krishnoborno',
+};
 
 export const contact = {
   email: 'abid.hossain@student.univaq.it',
   phone: '+39 329 897 7505',
   location: 'L\u2019Aquila, Italy',
+  institution: 'Universit\u00e0 degli Studi dell\u2019Aquila',
   cvLink:
     'https://drive.google.com/file/d/1qNy4AoAJfYMqSzFmNC9e6A-1wbjNgbvL/view?usp=sharing',
   links: [
-    { label: 'GITHUB', href: 'https://github.com/wojackbro' },
-    { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/abidanick' },
+    { label: 'GITHUB', href: socialLinks.github },
+    { label: 'LINKEDIN', href: socialLinks.linkedin },
+    { label: 'GOOGLE SCHOLAR', href: socialLinks.scholar },
     {
-      label: 'GOOGLE SCHOLAR',
-      href: 'https://scholar.google.com/citations?hl=en&user=9SFNxhMAAAAJ',
+      label: 'DOWNLOAD CV',
+      href: 'https://drive.google.com/file/d/1qNy4AoAJfYMqSzFmNC9e6A-1wbjNgbvL/view?usp=sharing',
     },
-    { label: 'DOWNLOAD CV', href: 'https://drive.google.com/file/d/1qNy4AoAJfYMqSzFmNC9e6A-1wbjNgbvL/view?usp=sharing' },
   ],
 };

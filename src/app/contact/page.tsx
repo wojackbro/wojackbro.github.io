@@ -24,7 +24,7 @@ export default function ContactPage() {
         </div>
         <div className="cine-field">
           <span className="cine-field-label">INSTITUTION</span>
-          <span className="cine-field-value">Università degli Studi dell&apos;Aquila</span>
+          <span className="cine-field-value">{contact.institution}</span>
         </div>
       </div>
 
