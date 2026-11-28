@@ -1,57 +1,46 @@
-'use client';
-
-import TabNavigation from '../components/TabNavigation';
-import Footer from '../components/Footer';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import CinematicShell from '../components/CinematicShell';
+
+const games = [
+  {
+    href: '/racing-game',
+    title: 'Racing Game',
+    period: 'BROWSER / CANVAS',
+    description:
+      'Steer a car between falling obstacles. Score climbs as traffic passes; collision ends the run. Arrow keys to move, R to restart.',
+  },
+  {
+    href: '/shooter-game',
+    title: 'Shooter Game',
+    period: 'BROWSER / CANVAS',
+    description:
+      'Hold the line at the bottom of the screen and shoot descending enemies before they reach you. Arrow keys to move, space to fire, R to restart.',
+  },
+];
 
 export default function GamesPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center bg-[#0a0f1a]">
-      <TabNavigation />
-
-      <section className="w-full pt-32 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 dot-pattern" />
-        <div className="container mx-auto px-6 relative z-10 text-center max-w-3xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-4xl md:text-5xl font-bold text-white mb-4"
-          >
-            Games
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-slate-400 text-lg"
-          >
-            Interactive experiences and fun projects
-          </motion.p>
-        </div>
-      </section>
-
-      <section className="w-full py-16">
-        <div className="container mx-auto px-6 max-w-3xl">
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link
-              href="/games/racing-game"
-              className="px-8 py-4 glass-card rounded-xl text-white font-semibold text-center hover:border-cyan-500/30 transition-all"
-            >
-              Racing Game
+    <CinematicShell
+      kicker="EXPERIMENTS / PLAYABLE"
+      title="Games"
+      intro="Two small canvas games built as browser experiments."
+    >
+      <div className="cine-rows">
+        {games.map((game) => (
+          <article className="cine-item" key={game.href}>
+            <div className="cine-item-top">
+              <h2 className="cine-item-title">
+                <Link href={game.href}>{game.title}</Link>
+              </h2>
+              <span className="cine-item-period">{game.period}</span>
+            </div>
+            <p className="cine-item-desc">{game.description}</p>
+            <Link className="cine-item-link" href={game.href}>
+              PLAY ↗
             </Link>
-            <Link
-              href="/games/shooter-game"
-              className="px-8 py-4 glass-card rounded-xl text-white font-semibold text-center hover:border-violet-500/30 transition-all"
-            >
-              Shooter Game
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </main>
+          </article>
+        ))}
+      </div>
+    </CinematicShell>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import TabNavigation from '../components/TabNavigation';
+import CinematicShell from '../components/CinematicShell';
 
 export default function RacingGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -177,28 +177,21 @@ export default function RacingGame() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-gray-100 dark:bg-gray-900">
-      <TabNavigation />
-      <div className="pt-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="text-4xl font-bold text-center text-gray-900 dark:text-white mb-8">
-            Racing Game
-          </h1>
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
-            <div className="flex flex-col items-center">
-              <canvas
-                ref={canvasRef}
-                className="border-2 border-gray-300 dark:border-gray-600 rounded-lg"
-              />
-              <div className="mt-4 text-gray-600 dark:text-gray-300">
-                <p>Use ← and → arrow keys to move the car</p>
-                <p>Avoid the red obstacles</p>
-                <p>Press R to restart when game over</p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <CinematicShell
+      kicker="EXPERIMENTS / PLAYABLE"
+      title="Racing Game"
+      intro="Steer between falling obstacles and score as the traffic passes. Collision ends the run."
+      backHref="/games"
+      backLabel="GAMES"
+    >
+      <div className="cine-game">
+        <canvas ref={canvasRef} className="cine-game-canvas" />
       </div>
-    </main>
+      <ul className="cine-controls">
+        <li>← → — STEER</li>
+        <li>AVOID THE RED OBSTACLES</li>
+        <li>R — RESTART AFTER GAME OVER</li>
+      </ul>
+    </CinematicShell>
   );
 } 
