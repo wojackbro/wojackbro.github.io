@@ -58,8 +58,7 @@ export default function CinematicBackground() {
     type Dust = { x: number; y: number; z: number; r: number; a: number };
     let dust: Dust[] = [];
 
-    const buildDust = () => {
-      const count = width < 760 ? 34 : 96;
+    const buildDust = (count: number) => {
       dust = Array.from({ length: count }, () => ({
         x: Math.random() * 2 - 1,
         y: Math.random() * 2 - 1,
@@ -76,11 +75,20 @@ export default function CinematicBackground() {
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildDust();
+      /* Resizing the backing store clears the canvas; the dust field only needs
+         rebuilding when the breakpoint changes, so the frame stays stable. */
+      const count = width < 760 ? 34 : 96;
+      if (dust.length !== count) buildDust(count);
     };
 
     resize();
-    window.addEventListener('resize', resize);
+    /* With reduced motion only one frame is ever drawn, so a resize would leave
+       the cleared canvas permanently blank. Repaint once after each resize. */
+    const onResize = () => {
+      resize();
+      if (reduced) draw(performance.now());
+    };
+    window.addEventListener('resize', onResize);
 
     const start = performance.now();
 
@@ -173,7 +181,7 @@ export default function CinematicBackground() {
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
